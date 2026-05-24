@@ -1,0 +1,11 @@
+Phân tích hiệu năng Parameterized Logging
+
+- Khi dùng toán tử +, Java sẽ nối chuỗi ngay lập tức trước khi
+logger kiểm tra level log có được bật hay không.
+  -> tốn CPU và tạo object String không cần thiết.
+
+- Với Parameterized Logging sử dụng {},
+  SLF4J chỉ thực hiện format chuỗi khi level log thực sự được ghi ra.
+
+- Nhờ đó hệ thống giảm số lượng object tạm,
+  tiết kiệm bộ nhớ và tăng hiệu năng trên Production.
